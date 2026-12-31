@@ -1,29 +1,24 @@
 {
-	"name": "uim-myname",
-	"description": "D library myname",
-	"authors": [
-		"Sicherheitsschmiede",
-		"Ozan Nurettin Süel"
-	],
-	"copyright": "Copyright © 2015-2023, Ozan Nurettin Süel",	
-	"license": "Apache-2.0",
-	"targetType": "library",
-	"configurations": [
-		{
-			"name": "offline",
-			"targetType": "library"
-		},
-		{
-			"name": "test",
-			"targetType": "library",
-			"versions": [
-				"test_uim_myname"
-			]
-		}
-	],
-	"dependencies": {
-		"colored": "~>0.0.27",
-		"vibe-d": "~>0.9.7",
-		"uim": "~>24.1.2"
-	}
+    "name": "uim-scripting",
+    "description": "D scripting contracts and in-memory bindings",
+    "authors": [
+        "Sicherheitsschmiede",
+        "Ozan Nurettin Süel"
+    ],
+    "copyright": "Copyright © 2015-2023, Ozan Nurettin Süel",
+    "license": "Apache-2.0",
+    "targetType": "library",
+    "configurations": [
+        {
+            "name": "offline",
+            "targetType": "library"
+        },
+        {
+            "name": "test",
+            "targetType": "library",
+            "versions": [
+                "test_uim_scripting"
+            ]
+        }
+    ]
 }

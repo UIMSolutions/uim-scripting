@@ -1,45 +1,50 @@
 module uim.scripting.interfaces.scriptengine;
 
+import uim.scripting.interfaces.bindings : IBindings;
+import uim.scripting.classes.readers.reader : DScriptReader;
+import uim.scripting.interfaces.context : IScriptContext;
+import uim.scripting.interfaces.factory : IScriptEngineFactory;
+
 interface IScriptEngine {
-    // Returns an uninitialized Bindings.
-    Bindings createBindings();
+    // Returns an uninitialized IBindings.
+    IBindings createBindings();
 
-    // Same as eval(String) except that the source of the script is provided as a Reader
-    Object eval(Reader reader);
+    // Same as eval(string) except that the source of the script is provided as a DScriptReader
+    Object eval(DScriptReader reader);
 
-    // Same as eval(String, Bindings) except that the source of the script is provided as a Reader.
-    Object eval(Reader reader, Bindings n);
+    // Same as eval(string, IBindings) except that the source of the script is provided as a DScriptReader.
+    Object eval(DScriptReader reader, IBindings n);
 
-    // Same as eval(String, ScriptContext) where the source of the script is read from a Reader.
-    Object eval(Reader reader, ScriptContext context);
+    // Same as eval(string, IScriptContext) where the source of the script is read from a DScriptReader.
+    Object eval(DScriptReader reader, IScriptContext context);
 
     // Executes the specified script.
-    Object eval(String script);
+    Object eval(string script);
 
-    // Executes the script using the Bindings argument as the ENGINE_SCOPE Bindings of the ScriptEngine during the script execution.
-    Object eval(String script, Bindings n);
+    // Executes the script using the IBindings argument as the ENGINE_SCOPE IBindings of the ScriptEngine during the script execution.
+    Object eval(string script, IBindings n);
 
-    // Causes the immediate execution of the script whose source is the String passed as the first argument.
-    Object eval(String script, ScriptContext context);
+    // Causes the immediate execution of the script whose source is the string passed as the first argument.
+    Object eval(string script, IScriptContext context);
 
     // Retrieves a value set in the state of this engine.
-    Object get(String key);
+    Object get(string key);
 
     // Returns a scope of named values.
-    Bindings getBindings(int scope);
+    IBindings getBindings(int scopeId);
 
-    // Returns the default ScriptContext of the ScriptEngine whose Bindings, Reader and Writers are used for script executions when no ScriptContext is specified.
-    ScriptContext getContext();
+    // Returns the default IScriptContext of the ScriptEngine whose IBindings, DScriptReader and Writers are used for script executions when no IScriptContext is specified.
+    IScriptContext getContext();
 
-    // Returns a ScriptEngineFactory for the class to which this ScriptEngine belongs.
-    ScriptEngineFactory getFactory();
+    // Returns a IScriptEngineFactory for the class to which this ScriptEngine belongs.
+    IScriptEngineFactory getFactory();
 
-    // Sets a key/value pair in the state of the ScriptEngine that may either create a Java Language Binding to be used in the execution of scripts or be used in some other way, depending on whether the key is reserved.
-    void put(String key, Object value);
+    // Set a named value for this engine.
+    void put(string key, Object value);
 
     // Sets a scope of named values to be used by scripts.
-    void setBindings(Bindings bindings, int scope);
+    void setBindings(IBindings bindings, int scopeId);
 
-    // Sets the default ScriptContext of the ScriptEngine whose Bindings, Reader and Writers are used for script executions when no ScriptContext is specified.
-    void setContext(ScriptContext context);
+    // Sets the default IScriptContext of the ScriptEngine whose IBindings, DScriptReader and Writers are used for script executions when no IScriptContext is specified.
+    void setContext(IScriptContext context);
 }

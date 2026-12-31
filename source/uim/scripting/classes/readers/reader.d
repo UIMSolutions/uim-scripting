@@ -1,12 +1,15 @@
 module uim.scripting.classes.readers.reader;
 
 class DScriptReader {
-  this() {
-    initialize;
-  }
+    private string source;
 
-  void initialize(Json configSettings = Json(null)) {
-    
-  }
+    this(string source = null) {
+        this.source = source;
+    }
+
+    string read() const { return source; }
 }
-auto ScriptReader() { return new DScriptReader; }
+
+auto ScriptReader(string source = null) {
+    return new DScriptReader(source);
+}

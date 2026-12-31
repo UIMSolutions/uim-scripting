@@ -1,2 +1,1 @@
-module source.uim.scripting.classes.scripts.script;
-
+module uim.scripting.classes.scripts.script;

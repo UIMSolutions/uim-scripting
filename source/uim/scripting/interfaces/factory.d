@@ -1,5 +1,7 @@
 module uim.scripting.interfaces.factory;
 
-interface IScriptEngineFactory {
+import uim.scripting.interfaces.scriptengine : IScriptEngine;
 
+interface IScriptEngineFactory {
+    IScriptEngine scriptEngine();
 }

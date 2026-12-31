@@ -1,45 +1,49 @@
 module uim.scripting.interfaces.context;
 
+import uim.scripting.interfaces.bindings : IBindings;
+import uim.scripting.classes.readers.reader : DScriptReader;
+import uim.scripting.classes.writers.writer : IScriptWriter;
+
 interface IScriptContext {
     // Retrieves the value of the attribute with the given name in the scope occurring earliest in the search order.
-    Object getAttribute(String name);
+    Object getAttribute(string name);
 
     // Gets the value of an attribute in a given scope.
-    Object getAttribute(String name, int scope);
+    Object getAttribute(string name, int scopeId);
 
     // Get the lowest scope in which an attribute is defined.
-    int getAttributesScope(String name);
+    int getAttributesScope(string name);
 
-    // Gets the Bindings associated with the given scope in this ScriptContext.
-    DBindings getBindings(int scope);
+    // Gets the IBindings associated with the given scope in this IScriptContext.
+    IBindings getBindings(int scopeId);
 
-    // Returns the Writer used to display error output.
-    DWriter getErrorWriter();
+    // Returns the IScriptWriter used to display error output.
+    IScriptWriter getErrorWriter();
 
-    // Returns a Reader to be used by the script to read input.
-    DReader getReader();
+    // Returns a DScriptReader to be used by the script to read input.
+    DScriptReader getReader();
 
-    // Returns immutable List of all the valid values for scope in the ScriptContext.
-    DList!DInteger getScopes();
+    // Returns immutable List of all the valid values for scope in the IScriptContext.
+    immutable(int)[] getScopes();
 
-    // Returns the Writer for scripts to use when displaying output.
-    Writer getWriter();
+    // Returns the IScriptWriter for scripts to use when displaying output.
+    IScriptWriter getWriter();
 
     // Remove an attribute in a given scope.
-    Object removeAttribute(String name, int scope);
+    Object removeAttribute(string name, int scopeId);
 
     // Sets the value of an attribute in a given scope.
-    void setAttribute(String name, Object value, int scope);
+    void setAttribute(string name, Object value, int scopeId);
 
-    // Associates a Bindings instance with a particular scope in this ScriptContext.
-    void setBindings(Bindings bindings, int scope);
+    // Associates a IBindings instance with a particular scope in this IScriptContext.
+    void setBindings(IBindings bindings, int scopeId);
 
-    // Sets the Writer used to display error output.
-    void setErrorWriter(Writer writer);
+    // Sets the IScriptWriter used to display error output.
+    void setErrorWriter(IScriptWriter writer);
 
-    // Sets the Reader for scripts to read input .
-    void setReader(Reader reader);
+    // Sets the DScriptReader for scripts to read input .
+    void setReader(DScriptReader reader);
 
-    // Sets the Writer for scripts to use when displaying output.
-    void setWriter(Writer writer);
+    // Sets the IScriptWriter for scripts to use when displaying output.
+    void setWriter(IScriptWriter writer);
 }
