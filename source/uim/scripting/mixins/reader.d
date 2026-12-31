@@ -1,7 +1,7 @@
 module uim.scripting.mixins.reader;
 
 string readerThis(string callName, string className = null) {
-    return "this() { super(); }";
+    return "this() {}";
 }
 
 template ReaderThis(string callName, string className = null) {
@@ -18,13 +18,16 @@ template ReaderCalls(string callName, string className = null) {
 }
 
 version (unittest) {
-    private class ReaderBase {}
+    private class ReaderBase { this() {} }
     private class DExampleReader : ReaderBase {
         mixin(ReaderThis!"ExampleReader");
     }
     mixin(ReaderCalls!"ExampleReader");
 
+    private class PlainReader { mixin(ReaderThis!"PlainReader"); }
+
     unittest {
+        assert(new PlainReader !is null);
         assert(ExampleReader() !is null);
     }
 }
