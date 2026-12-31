@@ -27,7 +27,7 @@ version (unittest) {
     private class PlainReader { mixin(ReaderThis!"PlainReader"); }
 
     unittest {
-        assert(new PlainReader !is null);
+        assert(new PlainReader() !is null);
         assert(ExampleReader() !is null);
     }
 }
